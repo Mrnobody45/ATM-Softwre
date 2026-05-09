@@ -1,0 +1,49 @@
+print('   <--- Welcome to "SBC ATM" --->   ')
+card = input('Enter your SBC card   --->   ')
+
+balance = 10000
+
+if card.lower() == 'sbc card':
+    language = input('Enter your language - Hindi, English   --->   ')
+    if language.lower() in ['hindi', 'english']:
+        try:
+            password = int(input('Enter your 4 digit password   --->   '))
+            if 1000 <= password <= 9999:
+                while True:
+                    transaction = input('Enter your transaction - enquiry, deposit, withdrawal, exit   --->   ')
+                    
+                    if transaction == 'enquiry':
+                        print('Balance:', balance)
+                    
+                    elif transaction == 'deposit':
+                        amount = int(input('Enter your amount   --->   '))
+                        if amount > 0:
+                            balance += amount
+                            print('Deposit successful. New balance:', balance)
+                        else:
+                            print('Invalid amount. Balance:', balance)
+                    
+                    elif transaction == 'withdrawal':
+                        withdrawal = int(input('Withdrawal amount   --->   '))
+                        if withdrawal <= balance:
+                            balance -= withdrawal
+                            print('Withdrawal successful. Amount:', withdrawal)
+                            print('Remaining balance:', balance)
+                        else:
+                            print('Insufficient funds. Balance:', balance)
+                    
+                    elif transaction == 'exit':
+                        break
+                    
+                    else:
+                        print('Transaction not available.')
+            else:
+                print('Invalid password.')
+        except ValueError:
+            print('Password must be numeric.')
+    else:
+        print('This language is not available in this ATM.')
+else:
+    print('Only accept SBC ATM cards.')
+
+print('Thank you for using "SBC ATM"')
